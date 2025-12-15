@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <style>
+
+        .container{
+
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 98vh;
+            width: 99vw;
+            background-color:black;
+
+        }
+
+        .telling{
+
+            font-size: 30px;
+            color:white;
+
+        }
+
+    </style>
+    
+    <div class="container">
+
+        <button id="abcd" onclick="changeTime()" style="position: absolute; width: 100vw; height: 100vh; border: none; background: none; z-index: 0; cursor: pointer;"></button>
+
+        <div id="telling" class="telling">
+
+            <span>Thật ra em thích chị lắm á ❤️</span>
+
+        </div>
+
+    </div>
+
+    <script>
+    let n = 0
+    let a = document.getElementById("telling")
+    let size = 200   // kích thước ban đầu của nút Có (px)
+
+    function changeTime(){
+        n++
+
+        if(n == 1){
+            a.textContent = "Thích chị nhiều nhiều lắm á"
+        } else {
+            a.style.display = "flex"
+            a.style.flexDirection = "column"
+            a.style.gap = "20px"
+
+            a.innerHTML = `
+                <p>Chị cho phép em làm người yêu của chị được hong</p>
+
+                <div style="display:flex; justify-content: space-evenly">
+                    <button id="accept" onclick="youAccept()"
+                        style="font-size:20px; width:200px; height:100px; border-radius:10px; background-color: rgb(17, 226, 107);">
+                        Có
+                    </button>
+
+                    <button id="unacc" onclick="youDecline()"
+                        style="font-size:20px; width:200px; height:100px; border-radius:10px; background-color: red;">
+                        Hong
+                    </button>
+                </div>
+            `
+            document.getElementById("abcd").style.display="none"
+        }
+    }
+
+    function youAccept(){
+        alert("💖 Em biết mà 😆")
+        a.innerHTML = `<p>Yêu chị nhiều lắm á 💖</p>`
+
+        setInterval(() => {
+
+            a.innerHTML = `<div class="heart"></div>`
+
+        }, 2000)
+    }
+
+    function youDecline(){
+        let acceptBtn = document.getElementById("accept") // lấy nút Có
+        size += 200
+        acceptBtn.style.width = size + "px"
+        acceptBtn.style.height = size / 2 + "px"
+        if(size >= 1000){
+
+            acceptBtn.textContent="Đồng ý đi mà"
+
+        }
+    }
+    </script>
+
+
+</body>
+</html>
+
+<style>
+.heart{
+    position: relative;
+    width: 120px;
+    height: 120px;
+    background: red;
+    transform: rotate(-45deg);
+}
+
+.heart::before,
+.heart::after{
+    content: "";
+    position: absolute;
+    width: 120px;
+    height: 120px;
+    background: red;
+    border-radius: 50%;
+}
+
+.heart::before{
+    top: -60px;
+    left: 0;
+}
+
+.heart::after{
+    left: 60px;
+    top: 0;
+}
+
+.heart{
+    animation: beat 1s infinite;
+}
+
+@keyframes beat{
+    0%,50%   { transform: rotate(-45deg) scale(1); }
+    25%  { transform: rotate(-45deg) scale(1.15); }
+}
+</style>
