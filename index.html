@@ -25,6 +25,9 @@
 
             font-size: 30px;
             color:white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
 
         }
 
@@ -36,7 +39,8 @@
 
         <div id="telling" class="telling">
 
-            <span>Thật ra em thích chị lắm á ❤️</span>
+            <p>Thật ra em thích chị lắm á ❤️</p>
+            <p style="font-size: 20px;">Nhấn tiếp ik ><</p>
 
         </div>
 
@@ -51,7 +55,9 @@
         n++
 
         if(n == 1){
-            a.textContent = "Thích chị nhiều nhiều lắm á"
+            a.innerHTML = `<p>Thích chị nhiều nhiều lắm á</p>
+                            <p style="font-size: 20px;">1 lần nữa ik :333
+            `
         } else {
             a.style.display = "flex"
             a.style.flexDirection = "column"
@@ -61,10 +67,12 @@
                 <p>Chị cho phép em làm người yêu của chị được hong</p>
 
                 <div style="display:flex; justify-content: space-evenly">
-                    <button id="accept" onclick="youAccept()"
-                        style="font-size:20px; width:200px; height:100px; border-radius:10px; background-color: rgb(17, 226, 107);">
-                        Có
-                    </button>
+                    <div id="acc-me">
+                        <button id="accept" onclick="youAccept()"
+                            style="font-size:20px; width:200px; height:100px; border-radius:10px; background-color: rgb(17, 226, 107);">
+                            Có
+                        </button>
+                    </div>
 
                     <button id="unacc" onclick="youDecline()"
                         style="font-size:20px; width:200px; height:100px; border-radius:10px; background-color: red;">
